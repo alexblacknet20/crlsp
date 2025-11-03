@@ -1,0 +1,50 @@
+{
+  "name": "crystal-lsp",
+  "version": "1.0.0",
+  "description": "Standalone Language Server Protocol for Crystal language",
+  "main": "dist/server/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "build:simple": "tsc src/simple-server.cjs --outDir dist --target ES2022 --module CommonJS --moduleResolution node --esModuleInterop",
+    "build:bun": "bun build src/server.ts --target node --outdir dist --format esm",
+    "dev": "bun --watch src/server.ts",
+    "test": "node scripts/simple-test.cjs",
+    "test:simple": "node scripts/simple-test.cjs",
+    "test:lsp": "node scripts/test.js",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.cjs\"",
+    "type-check": "tsc --noEmit",
+    "start": "node dist/simple-server.cjs",
+    "start:simple": "node dist/simple-server.cjs",
+    "precommit": "bun run type-check && bun run lint && bun run test"
+  },
+  "keywords": ["lsp", "language-server", "crystal", "typescript"],
+  "author": "Crystal LSP Team",
+  "license": "MIT",
+  "dependencies": {
+    "vscode-languageserver": "^8.1.0",
+    "vscode-languageserver-textdocument": "^1.0.8",
+    "vscode-uri": "^3.0.3",
+    "chokidar": "^3.5.3",
+    "fast-glob": "^3.3.2",
+    "p-queue": "^7.4.1",
+    "lru-cache": "^10.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.2",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "prettier": "^3.1.0",
+    "bun-types": "^1.0.21"
+  },
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=18.0.0"
+  }
+}

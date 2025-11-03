@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:crystal-lang.org)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:pkg-size.dev)",
+      "WebFetch(domain:pkg-build.dev)",
+      "Bash(powershell.exe:*)",
+      "Bash(node scripts/simple-test.js)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,50 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: none → 1.0.0 (initial constitution)
+List of modified principles: All 5 principles defined for TypeScript/bun stack
+Added sections: Technology Stack Requirements, Development Workflow, Governance
+Removed sections: None
+Templates requiring updates: ✅ plan-template.md (TypeScript/bun references), ✅ tasks-template.md (ts-node/bun patterns)
+Follow-up TODOs: None
+-->
+
+# CRLSP Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Type-Safe Development
+All code MUST be written in TypeScript with strict type checking enabled; No implicit any types allowed; All function parameters and return types MUST be explicitly defined; Type definitions MUST be maintained alongside implementation.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Modern Tooling
+All code MUST use bun as the package manager and runtime; Bun's built-in test runner MUST be used for testing; Bun's bundler MUST be used for builds; All scripts MUST use bun shebang (#!/usr/bin/env bun) where applicable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Development (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced; All tests MUST pass before any commit; Test files MUST use .test.ts extension with bun test framework.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Performance & Simplicity
+Code MUST prioritize performance and bundle size optimization; Unnecessary dependencies MUST be avoided; Solutions MUST be simple and maintainable; Performance bottlenecks MUST be identified and addressed early.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Strict Dependency Management
+All dependencies MUST be explicitly declared in package.json; Dev dependencies MUST be separate from production dependencies; Dependency versions MUST be locked via bun.lockb; Security vulnerabilities MUST be addressed immediately.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack Requirements
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Runtime**: bun (latest stable)
+**Language**: TypeScript 5.x with strict mode
+**Testing**: bun test framework
+**Package Manager**: bun (exclusive - no npm/yarn/pnpm)
+**Linting**: ESLint with TypeScript rules
+**Formatting**: Prettier with TypeScript support
+**Build Tool**: bun build (no webpack/vite unless explicitly justified)
+**Type Checking**: bun tsc (TypeScript compiler)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Branch Strategy**: feature/[description] or fix/[description]
+**Commit Format**: conventional commits (feat:, fix:, docs:, etc.)
+**PR Requirements**: Must pass all tests, linting, and type checking
+**Code Review**: At least one approval required
+**Deployment**: Automated via bun scripts in package.json
+
+### Mandatory Development Steps
+1. bun tsc --noEmit (type check before commit)
+2. bun test (all tests must pass)
+3. bun run lint (code must pass linting)
+4. Manual review of changes
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices; Amendments require documented justification and team consensus; All PRs and reviews must verify compliance with these principles; Complexity deviations must be explicitly justified in PR descriptions; Use this constitution as the single source of truth for all development decisions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-11-03 | **Last Amended**: 2025-11-03

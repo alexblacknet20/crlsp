@@ -1,0 +1,59 @@
+# TypeScript/Node.js/TypeScript with Bun
+node_modules/
+dist/
+build/
+*.log
+*.tsbuildinfo
+
+# Dependencies
+bun.lockb
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+
+# Debug
+.vscode/launch.json
+.vscode/tasks.json
+
+# LSP Server specific
+*.pid
+*.sock
+lsp-server.log
+crystal-lsp.log
+
+# Crystal files (should not be analyzed as source)
+*.cr.bak
+*.ecr.bak
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Performance profiling
+*.prof
+*.cpuprofile
+
+# Documentation build
+docs/build/
